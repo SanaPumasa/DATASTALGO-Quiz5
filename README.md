@@ -1,70 +1,132 @@
-# Getting Started with Create React App
+# Acronym Decipherer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack application that helps you understand and decipher acronyms using AI-powered assistance. The project combines a Django REST API backend with a React frontend.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **User Authentication**: Register and login securely with JWT tokens
+- **AI-Powered Acronym Deciphering**: Uses Google Generative AI to understand and explain acronyms
+- **Conversation History**: Keep track of your acronym queries and results
+- **RESTful API**: Clean and efficient API endpoints for all operations
 
-### `npm start`
+## Project Structure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+Quiz5/
+├── backend/                    # Django REST API
+│   ├── acronymDecipherer/     # Main Django project
+│   ├── authentication/        # User auth app
+│   ├── conversations/         # Conversations/queries app
+│   ├── src/                   # React frontend source code
+│   ├── requirements.txt       # Python dependencies
+│   ├── package.json          # Node dependencies
+│   └── manage.py             # Django management script
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Prerequisites
 
-### `npm test`
+Before you begin, ensure you have the following installed:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Python** 3.8 or higher
+- **Node.js** 14 or higher and **npm**
+- **pip** (Python package manager)
 
-### `npm run build`
+## Installation
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Backend Setup
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Navigate to the backend directory:
+   ```bash
+   cd backend/acronymDecipherer
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2. Create and activate a Python virtual environment:
+   ```bash
+   python -m venv venv
+   # On Windows:
+   venv\Scripts\activate
+   # On macOS/Linux:
+   source venv/bin/activate
+   ```
 
-### `npm run eject`
+3. Install Python dependencies:
+   ```bash
+   pip install -r ../requirements.txt
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+4. Apply database migrations:
+   ```bash
+   python manage.py migrate
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+5. Create a superuser (optional, for admin access):
+   ```bash
+   python manage.py createsuperuser
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Frontend Setup
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. Navigate to the backend directory (where package.json is located):
+   ```bash
+   cd backend
+   ```
 
-## Learn More
+2. Install Node dependencies:
+   ```bash
+   npm install
+   ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Running the Application
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Start the Django Backend
 
-### Code Splitting
+1. From the `backend/acronymDecipherer` directory:
+   ```bash
+   python manage.py runserver
+   ```
+   The API will be available at `http://localhost:8000`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Start the React Frontend
 
-### Analyzing the Bundle Size
+1. From the `backend` directory:
+   ```bash
+   npm start
+   ```
+   The application will open at `http://localhost:3000`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Available Commands
 
-### Making a Progressive Web App
+### Backend Commands
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- `python manage.py runserver` - Start the development server
+- `python manage.py makemigrations` - Create database migrations
+- `python manage.py migrate` - Apply database migrations
+- `python manage.py createsuperuser` - Create an admin user
 
-### Advanced Configuration
+### Frontend Commands
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- `npm start` - Start development server
 
-### Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Configuration
 
-### `npm run build` fails to minify
+Create a `.env` file in the `backend` directory with the following variables:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+SECRET_KEY=your-secret-key-here
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+GOOGLE_API_KEY=your-google-api-key
+```
+
+## API Endpoints
+
+- `POST /api/v1/auth/auth/signup/` - Register a new user
+- `POST /api/v1/auth/auth/signin/` - Login user
+- `POST /api/v1/conversation/` - Chat/create a new message
+- `GET /api/v1/conversations/` - Get all conversations
+- `GET /api/v1/conversations/{id}/` - Get conversation details
+
+## License
+
+This project is provided as-is for educational purposes.
